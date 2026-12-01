@@ -97,6 +97,17 @@ class StationService(ServiceErrorWrapper):
         self.station_repo.update_station_password(station_id, hashed_pw)
         return unhashed_pw
 
+    def update_station_name(self, name, station_id: int) -> str:
+        """Updates the name of a specified station.
+
+        Args:
+            station_id (int): The ID corresponding to the station to update.
+
+        Returns:
+            (str): The new name
+        """
+        return self.station_repo.update_station_name(station_id, name)
+
     ## Password Generation
     def generate_password_string(self) -> tuple[str, str]:
         """Generates a password string of 10 to 15 random uppercase ASCII and digit

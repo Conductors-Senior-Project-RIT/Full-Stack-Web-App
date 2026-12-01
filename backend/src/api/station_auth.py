@@ -70,18 +70,19 @@ class StationAuth(Resource):
       
     @jwt_required()
     def put(self):
-        """Updates a station's password in the database specified by a provided station ID.
+        """Updates a station's name by a provided id
 
         Args:
             id (int): The ID of the station to update the password of. Must be greater
                 than 0.
 
         Returns:
-            Response: Returns the new password of the specified station if the station's
-                update was successful; otherwise, an error message is returned.
+            Response: Returns true if the station's update was successful; otherwise, an 
+                error message is returned.
         """
         parser = reqparse.RequestParser()
         parser.add_argument("id", type=int, default=-1)
+        parser.add_argument("name", type=str, default=None)
         args = parser.parse_args()
 
         # Gets the role of the user
@@ -96,14 +97,14 @@ class StationAuth(Resource):
             # Flask creates a request-specific database session
             session = db.session
             
-            # Returns the updated station password
-            pw = StationService(session).update_station_password(args["id"])
+            # Returns the updated station name
+            new_name = StationService(session).update_station_name(args["name"], args["id"])
             
             # Commit the changes if everything is successful
             session.commit()
             
             # Return the updated password to the user
-            return {"new_pw": pw}, 200
+            return {"new_name": new_name}, 200
         else:
             raise Unauthorized(description="User is not an admin!")
 
